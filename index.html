@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Service Directory</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f9;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background: #004d40;
+      color: white;
+    }
+    .navbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navbar .status {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #00695c, #26a69a);
+      color: white;
+    }
+    .main {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 20px;
+      gap: 20px;
+    }
+    .cards {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card h3 {
+      margin: 10px 0;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2f1;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #004d40;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .buttons button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+    .copy-btn {
+      background: #00796b;
+    }
+    .call-btn {
+      background: #c62828;
+    }
+    .history {
+      flex: 1;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .history ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .history li {
+      margin: 5px 0;
+      padding: 8px;
+      background: #f4f4f4;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    @media (max-width: 768px) {
+      .main {
+        flex-direction: column;
+      }
+      .history {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Coat_of_arms_of_Bangladesh.svg" width="30" height="30" alt="logo">
+      <strong>Emergency Service</strong>
+    </div>
+    <div class="status">
+      <span>❤️ <span id="heartCount">0</span></span>
+      <span>💰 <span id="coinCount">100</span></span>
+      <span>📋 <span id="copyCount">0</span></span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Coat_of_arms_of_Bangladesh.svg" width="80" height="80" alt="logo">
+    <h1>Emergency Service Directory</h1>
+    <p>Government Emergency Services at Your Fingertip</p>
+  </div>
+
+  <div class="main">
+    <div class="cards">
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-header">
+          <span>🚒</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>Fire Service</h3>
+        <p>999</p>
+        <span class="badge">Fire</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('999')">Copy</button>
+          <button class="call-btn" onclick="makeCall('Fire Service','999')">Call</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="card-header">
+          <span>🚓</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>Police Service</h3>
+        <p>999</p>
+        <span class="badge">Police</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('999')">Copy</button>
+          <button class="call-btn" onclick="makeCall('Police Service','999')">Call</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="card-header">
+          <span>🚑</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>Ambulance</h3>
+        <p>999</p>
+        <span class="badge">Health</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('999')">Copy</button>
+          <button class="call-btn" onclick="makeCall('Ambulance','999')">Call</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="card-header">
+          <span>🚆</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>Railway Helpline</h3>
+        <p>131</p>
+        <span class="badge">Railway</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('131')">Copy</button>
+          <button class="call-btn" onclick="makeCall('Railway Helpline','131')">Call</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <div class="card-header">
+          <span>📞</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>National Emergency</h3>
+        <p>199</p>
+        <span class="badge">Emergency</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('199')">Copy</button>
+          <button class="call-btn" onclick="makeCall('National Emergency','199')">Call</button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card">
+        <div class="card-header">
+          <span>⚖️</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>Anti-Corruption</h3>
+        <p>106</p>
+        <span class="badge">Legal</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('106')">Copy</button>
+          <button class="call-btn" onclick="makeCall('Anti-Corruption','106')">Call</button>
+        </div>
+      </div>
+
+      <!-- Card 7 (new) -->
+      <div class="card">
+        <div class="card-header">
+          <span>💊</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>Drug Helpline</h3>
+        <p>16363</p>
+        <span class="badge">Health</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('16363')">Copy</button>
+          <button class="call-btn" onclick="makeCall('Drug Helpline','16363')">Call</button>
+        </div>
+      </div>
+
+      <!-- Card 8 (new) -->
+      <div class="card">
+        <div class="card-header">
+          <span>📡</span>
+          <span class="heart" onclick="increaseHeart(this)">♡</span>
+        </div>
+        <h3>Cyber Crime Helpline</h3>
+        <p>121</p>
+        <span class="badge">Cyber</span>
+        <div class="buttons">
+          <button class="copy-btn" onclick="copyNumber('121')">Copy</button>
+          <button class="call-btn" onclick="makeCall('Cyber Crime Helpline','121')">Call</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="history">
+      <div class="history-header">
+        <h3>📞 Call History</h3>
+        <button onclick="clearHistory()">Clear</button>
+      </div>
+      <ul id="historyList"></ul>
+    </div>
+  </div>
+
+  <script>
+    let heartCount = 0;
+    let coinCount = 100;
+    let copyCount = 0;
+
+    function increaseHeart(el) {
+      if (el.innerText === '♡') {
+        el.innerText = '❤️';
+        heartCount++;
+      } else {
+        el.innerText = '♡';
+        heartCount--;
+      }
+      document.getElementById('heartCount').innerText = heartCount;
+    }
+
+    function makeCall(service, number) {
+      if (coinCount < 20) {
+        alert('Not enough coins to make a call.');
+        return;
+      }
+      alert(`Calling ${service} at ${number}`);
+      coinCount -= 20;
+      document.getElementById('coinCount').innerText = coinCount;
+
+      const now = new Date();
+      const time = now.toLocaleTimeString();
+      const li = document.createElement('li');
+      li.textContent = `${service} (${number}) - ${time}`;
+      document.getElementById('historyList').appendChild(li);
+    }
+
+    function copyNumber(number) {
+      navigator.clipboard.writeText(number);
+      alert(`Copied: ${number}`);
+      copyCount++;
+      document.getElementById('copyCount').innerText = copyCount;
+    }
+
+    function clearHistory() {
+      document.getElementById('historyList').innerHTML = '';
+    }
+  </script>
+</body>
+</html>

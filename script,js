@@ -1,0 +1,46 @@
+let heartCount = 0;
+let coinCount = 100;
+let copyCount = 0;
+
+
+function increaseHeart(el) {
+if (el.innerText === '♡') {
+el.innerText = '❤️';
+heartCount++;
+} else {
+el.innerText = '♡';
+heartCount--;
+}
+document.getElementById('heartCount').innerText = heartCount;
+}
+
+
+function makeCall(service, number) {
+if (coinCount < 20) {
+alert('Not enough coins to make a call.');
+return;
+}
+alert(`Calling ${service} at ${number}`);
+coinCount -= 20;
+document.getElementById('coinCount').innerText = coinCount;
+
+
+const now = new Date();
+const time = now.toLocaleTimeString();
+const li = document.createElement('li');
+li.textContent = `${service} (${number}) - ${time}`;
+document.getElementById('historyList').appendChild(li);
+}
+
+
+function copyNumber(number) {
+navigator.clipboard.writeText(number);
+alert(`Copied: ${number}`);
+copyCount++;
+document.getElementById('copyCount').innerText = copyCount;
+}
+
+
+function clearHistory() {
+document.getElementById('historyList').innerHTML = '';
+}
